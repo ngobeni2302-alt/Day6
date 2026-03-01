@@ -78,22 +78,13 @@ Correctly decreases the value of n each iteration
 
 The starter version contains broken logic and broken operators — repair it properly.
 
-num = 12345
-rev = 0
-
-while num > 0:
-    digit = num % 10  # Extract the last digit
-    rev = rev * 10 + digit  # Append the digit to the reversed number
-    num //= 10  # Remove the last digit
-
-print("Reversed number:", rev)
 """
 
     while n >= 0:
         if n % 2 == 0:
             print(n)
         n -= 1
-print(countdown_even(10))
+
 
 
 
@@ -103,12 +94,76 @@ print(countdown_even(10))
 # ============================
 
 def check_password(password: str) -> str:
- pass    
+    """Question 4 - check_password(pass)
 
+Write a function check_password(password: str) -> str that returns a password strength rating based on the rules below:
+
+Condition
+Required Return Value
+
+Password is empty
+"Invalid"
+
+Password length is less than 6 characters
+"Weak"
+
+Contains letters and numbers
+"Medium"
+
+Contains letters, numbers, and symbols (!@#$%^&*)
+"Strong"
+
+You must complete the missing conditions and correctly implement:
+
+has_letter
+has_number
+has_symbol
+"""
+    if len(password) == 0:
+            return "Invalid"
+    
+    if len(password) < 6:
+            return "Weak"
+                
+    num = False
+    upper = False
+    lower = False
+    has_symbol = False
+
+    if len(password) >= 6:
+        for s in password:
+            if s.isdigit():
+                num = True 
+            if s.islower():
+                lower = True
+            if s.isupper():
+                upper = True
+            if s in "!@#$%^&*":
+                has_symbol = True
+
+        if has_symbol:
+            return "Strong"
+        else:
+            return "Medium"
+        
+print(check_password("Ntsako123!"))
 
 # ============================
 # TODO: Question 5
 # ============================
 
 def reverse_words(sentence: str) -> str:
-    pass
+    """Question 5 - reverse_words(sentence)
+
+Complete the function so that it:
+
+Reverses the order of words (NOT the letters)
+
+
+Input:  "This is  a test"
+Output: "test a is This"""
+
+    sentence = sentence.split()
+    sent1 = sentence[::-1]
+    sent = " ".join(sent1)
+    return sent
